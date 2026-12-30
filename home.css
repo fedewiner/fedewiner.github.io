@@ -133,7 +133,7 @@ p { text-wrap: pretty; }
 .card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; overflow: hidden; background: var(--card); border: 1px solid var(--rim); border-radius: 18px; box-shadow: inset 0 1px 0 var(--shine); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) { .card { -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); } }
 a.card:hover { border-color: var(--fine); }
-.card h3 + p { margin-top: .5rem; font-size: 1rem; }
+.card h3 + p { text-wrap: balance; margin-top: .5rem; font-size: 1rem; }
 .show h3 { font-size: 2.25rem; line-height: 1.02; }
 .show h3 + .eyebrow { margin: .5rem 0 .75rem; font-size: 1.0625rem; }
 .more { margin-top: auto; padding-top: 1.25rem; color: var(--link); font-size: 1.1875rem; letter-spacing: .02em; }
@@ -154,13 +154,19 @@ a.card:hover { border-color: var(--fine); }
 .rows a:hover span { color: var(--link); }
 .rows small { display: block; margin-top: .3rem; font-size: .9375rem; color: var(--fine); text-wrap: balance; }
 
+/* The one orange button. Black on orange reads well in both themes */
+.cta.hot { background: var(--accent); border: 1px solid transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); color: #000000; }
+.cta.hot:hover, .cta.hot:focus-visible { background: #FF7F50; border-color: transparent; color: #000000; }
+.hero .cta { margin-top: 1.75rem; }
+.ask { min-height: 44px; margin: 0 .25rem 0 0; padding: 0 .875rem; border-radius: 22px; background-clip: padding-box; font-size: 1.0625rem; white-space: nowrap; }
+.write label span { color: var(--fine); }
+
 /* Contact */
 .lead { padding-top: 4rem; }
 .lead h1 { margin: 0; }
 .write { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2rem; }
 .write label { display: block; margin-bottom: .375rem; color: var(--ink); font-size: 1.125rem; letter-spacing: .03em; }
-.write input, .write select, .write textarea { display: block; width: 100%; min-height: 48px; margin: 0; padding: .7rem .875rem; background: var(--bg); border: 1px solid var(--control); border-radius: 12px; color: var(--ink); font: 400 1.0625rem/1.4 var(--sans); }
-.write select { -webkit-appearance: none; appearance: none; padding-right: 2.5rem; background-image: linear-gradient(45deg, transparent 50%, var(--link) 50%), linear-gradient(-45deg, transparent 50%, var(--link) 50%); background-position: right 1.25rem center, right .875rem center; background-size: 6px 6px; background-repeat: no-repeat; }
+.write input, .write textarea { display: block; width: 100%; min-height: 48px; margin: 0; padding: .7rem .875rem; background: var(--bg); border: 1px solid var(--control); border-radius: 12px; color: var(--ink); font: 400 1.0625rem/1.4 var(--sans); }
 .write textarea { resize: vertical; }
 .write .trap { position: absolute; left: -9999px; }
 .write .cta, .direct .cta { margin: 0; }
@@ -172,6 +178,9 @@ a.card:hover { border-color: var(--fine); }
 
 /* Footer */
 .foot { margin-top: 5.5rem; padding: 0 1.25rem 2.5rem; text-align: center; font-size: .875rem; color: var(--fine); }
+.foot p, .foot a { display: inline-block; line-height: 44px; margin: 0 .625rem; }
+.foot a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .3em; }
+.foot a:hover { color: var(--link); }
 
 @media (min-width: 23rem) { .accents { width: 368px; height: 240px; margin: -120px 0 0 -184px; } .social li { margin: 0 5px; } }
 @media (min-width: 640px) {
@@ -196,6 +205,8 @@ a.card:hover { border-color: var(--fine); }
   .bar { top: 12px; width: calc(100% - 1.5rem); max-width: 1080px; margin: 12px auto 0; }
   .bar::before { border: 1px solid var(--rim); border-radius: 28px; box-shadow: inset 0 1px 0 var(--shine); }
   .burger { display: none; }
+  .ask { order: 3; margin: 0 .25rem 0 .5rem; }
+  .menu .to-contact { display: none; }
   .display { order: 3; margin-right: .375rem; }
   .menu { display: flex; font-size: 1.125rem; }
   .menu a { justify-content: center; padding: 0 .75rem; }
