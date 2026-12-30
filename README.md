@@ -1,5 +1,7 @@
-# Apps by Federico Winer
+# Federico Winer
 
-Landing page: https://fedewiner.github.io/
+Personal home page: apps, books, talks, research, writing and press.
+
+https://fedewiner.github.io/
 
 Plain HTML and CSS, built from the apps-fedewiner-design repository.
