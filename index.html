@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,27 +10,39 @@
 <meta property="og:title" content="Dr. Federico Winer">
 <meta property="og:description" content="Dr. Federico Winer. Building meaningful products and researching Edge AI. Author of books and essays spanning technology, business, and the arts.">
 <meta property="og:url" content="https://fedewiner.github.io/">
-<meta property="og:image" content="https://fedewiner.github.io/images/share.png?v=14">
+<meta property="og:image" content="https://fedewiner.github.io/images/share.png?v=15">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
-<link rel="icon" type="image/svg+xml" href="brand/favicon.svg?v=14">
-<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png?v=14">
-<link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png?v=14">
-<link rel="apple-touch-icon" href="brand/apple-touch-icon.png?v=14">
-<link rel="stylesheet" href="home.css?v=14">
+<meta property="og:locale" content="en_US">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg?v=15">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png?v=15">
+<link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png?v=15">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png?v=15">
+<link rel="stylesheet" href="home.css?v=15">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar glass">
-<a class="fw" href="#home" aria-label="Home"><img src="brand/fw-logo.svg?v=14" alt="" width="28" height="28"></a>
+<a class="fw" href="#home" aria-label="Home"><img src="brand/fw-logo.svg?v=15" alt="" width="28" height="28"></a>
+<button class="display" type="button" popovertarget="settings" aria-label="Display settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<form class="panel" id="settings" popover aria-label="Display settings">
+<fieldset class="modes"><legend>Appearance</legend>
+<label><input type="radio" name="mode" id="mode-auto" checked><span>Auto</span></label>
+<label><input type="radio" name="mode" id="mode-light"><span>Light</span></label>
+<label><input type="radio" name="mode" id="mode-dark"><span>Dark</span></label></fieldset>
+<fieldset><legend>Accessibility</legend>
+<label class="switch"><span>Larger text</span><input type="checkbox" role="switch" id="large-text"></label>
+<label class="switch"><span>More contrast</span><input type="checkbox" role="switch" id="more-contrast"></label></fieldset>
+</form>
 <nav class="menu" aria-label="Main"><a href="#home">Home</a><a href="#apps">Apps</a><a href="#books">Books</a><a href="#talks">Talks</a><a href="#research">Research</a><a href="#writing">Writing</a><a href="#press">Press</a></nav>
 </header>
 <main id="main">
 <section class="hero" id="home" aria-labelledby="name"><div class="wrap">
-<div class="photo"><svg class="accents" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
-<path d="M22 214L126 128L150 190Z" fill="#EC6637"/><path d="M206 52L292 14" stroke="#3A3A3E" stroke-width="1.5"/>
-<path d="M214 66L300 28" stroke="#3A3A3E" stroke-width="1.5"/><path d="M262 48h34v5h-34z" fill="#EC6637"/></svg>
-<div class="portrait glass"><picture><source type="image/webp" srcset="images/profile.webp?v=14"><img src="images/profile.jpg?v=14" alt="Portrait of Dr. Federico Winer" width="208" height="208"></picture></div></div>
+<div class="photo"><svg class="accents" viewBox="-230 -150 460 300" aria-hidden="true" focusable="false"><g transform="rotate(-30)">
+<path class="hot" d="M-224-22H0V22H-224z"/><path class="ink" d="M0-22H196V-16H0zM0 16H224V22H0zM204-22H224V-2H204z"/></g></svg>
+<div class="portrait"><picture><source type="image/webp" srcset="images/profile.webp?v=15"><img src="images/profile.jpg?v=15" alt="Portrait of Dr. Federico Winer" width="240" height="240"></picture></div></div>
 <h1 id="name">Dr. Federico Winer</h1>
 <ul class="social">
 <li><a class="glass" href="https://linkedin.com/in/fedewiner" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
@@ -46,14 +58,14 @@
 <h2 id="apps-title">Apps</h2>
 <div class="grid two">
 <a class="card show" href="https://fedewiner.github.io/narrosa-site/">
-<span class="icon"><img src="brand/narrosa.svg?v=14" alt="" width="128" height="128"></span>
+<span class="icon"><img src="brand/narrosa.svg?v=15" alt="" width="128" height="128"></span>
 <h3>Narrosa</h3>
 <p class="eyebrow">Mac · iPad</p>
 <p>Write a book, a paper or a report, and see its finished pages as you type.</p>
 <span class="more">Learn more ›</span>
 </a>
 <a class="card show" href="https://fedewiner.github.io/keskin-site/">
-<span class="icon"><img src="brand/keskin.svg?v=14" alt="" width="128" height="128"></span>
+<span class="icon"><img src="brand/keskin.svg?v=15" alt="" width="128" height="128"></span>
 <h3>Keskin</h3>
 <p class="eyebrow">Mac</p>
 <p>Copy text, tables and codes from anything on your screen.</p>
@@ -65,16 +77,14 @@
 <h2 id="books-title">Books</h2>
 <div class="grid two">
 <div class="card show">
-<span class="icon"><img src="brand/fontanarrosa.svg?v=14" alt="" width="128" height="128"></span>
+<span class="icon"><img src="brand/fontanarrosa.svg?v=15" alt="" width="128" height="128"></span>
 <h3>Fontanarrosa Genius!</h3>
-<p>The life of Roberto Fontanarrosa, the cartoonist and writer from Rosario who made a continent laugh.</p>
-<div class="pills"><a class="glass" href="https://www.amazon.es/-/en/dp/B0HLZC65TG" rel="noopener noreferrer" hreflang="en" aria-label="Fontanarrosa Genius!, English">English</a><a class="glass" href="https://www.amazon.com/dp/B0HLW59F34" rel="noopener noreferrer" hreflang="es" aria-label="Fontanarrosa Genius!, Español">Español</a><a class="glass" href="https://cuspide.com/producto/fontanarrosa-genio/" rel="noopener noreferrer" hreflang="es" aria-label="Fontanarrosa Genius!, Español (Argentina)">Español (Argentina)</a></div>
+<div class="pills"><a class="glass" href="https://www.amazon.es/-/en/dp/B0HLZC65TG" rel="noopener noreferrer" hreflang="en" aria-label="Fontanarrosa Genius!, English">English</a><a class="glass" href="https://www.amazon.com/dp/B0HLW59F34" rel="noopener noreferrer" hreflang="es" aria-label="Fontanarrosa Genius!, Spanish">Spanish</a></div>
 </div>
 <div class="card show">
-<span class="icon"><img src="brand/banfield.svg?v=14" alt="" width="128" height="128"></span>
+<span class="icon"><img src="brand/banfield.svg?v=15" alt="" width="128" height="128"></span>
 <h3>Banfield: Not a Single Boring Day in 130 Years</h3>
-<p>A football club, its neighborhood in the south of Buenos Aires, and the stories told there.</p>
-<div class="pills"><a class="glass" href="https://www.amazon.es/dp/B0GYQ6VVTN" rel="noopener noreferrer" hreflang="en" aria-label="Banfield: Not a Single Boring Day in 130 Years, English">English</a><a class="glass" href="https://www.amazon.es/dp/B0GYNW6QB1" rel="noopener noreferrer" hreflang="es" aria-label="Banfield: Not a Single Boring Day in 130 Years, Español">Español</a><a class="glass" href="https://www.amazon.es/dp/B0GYPQ5FHV" rel="noopener noreferrer" hreflang="fr" aria-label="Banfield: Not a Single Boring Day in 130 Years, Français">Français</a></div>
+<div class="pills"><a class="glass" href="https://www.amazon.es/dp/B0GYQ6VVTN" rel="noopener noreferrer" hreflang="en" aria-label="Banfield: Not a Single Boring Day in 130 Years, English">English</a><a class="glass" href="https://www.amazon.es/dp/B0GYNW6QB1" rel="noopener noreferrer" hreflang="es" aria-label="Banfield: Not a Single Boring Day in 130 Years, Spanish">Spanish</a><a class="glass" href="https://www.amazon.es/dp/B0GYPQ5FHV" rel="noopener noreferrer" hreflang="fr" aria-label="Banfield: Not a Single Boring Day in 130 Years, French">French</a></div>
 </div>
 </div>
 </div></section>
@@ -83,7 +93,7 @@
 <div class="grid three">
 <a class="card talk" href="https://ciprna-expo.com/speaker/dr-federico-winer" rel="noopener noreferrer"><p class="eyebrow">Conference talk</p><h3>Building resilience before crises</h3><p>CIPRNA, Lake Charles, Louisiana. March 2027</p></a>
 <a class="card talk" href="https://youtu.be/ewvJWnDUOCs" rel="noopener noreferrer"><p class="eyebrow">Video</p><h3>Digital sovereignty in the age of AI</h3><p>With Dr. Thomas Wollmann, Merantix Momentum. Primion Lab</p></a>
-<div class="card talk"><p class="eyebrow">Interview</p><h3>Computing sovereignty and Europe’s security future</h3><p>With Prof. Mateo Valero, Barcelona Supercomputing Center</p><div class="pills"><a class="glass" href="https://primion.io/computing-sovereignty-and-europes-security-future/" rel="noopener noreferrer" hreflang="en" aria-label="Computing sovereignty and Europe’s security future, English">English</a><a class="glass" href="https://securityinsight.io/artikel/digitale-souveraenitaet-und-europas-sicherheitspolitische-zukunft" rel="noopener noreferrer" hreflang="de" aria-label="Computing sovereignty and Europe’s security future, Deutsch">Deutsch</a></div></div>
+<div class="card talk"><p class="eyebrow">Interview</p><h3>Computing sovereignty and Europe’s security future</h3><p>With Prof. Mateo Valero, Barcelona Supercomputing Center</p><div class="pills"><a class="glass" href="https://primion.io/computing-sovereignty-and-europes-security-future/" rel="noopener noreferrer" hreflang="en" aria-label="Computing sovereignty and Europe’s security future, English">English</a><a class="glass" href="https://securityinsight.io/artikel/digitale-souveraenitaet-und-europas-sicherheitspolitische-zukunft" rel="noopener noreferrer" hreflang="de" aria-label="Computing sovereignty and Europe’s security future, German">German</a></div></div>
 <a class="card talk" href="https://primion.io/primion-lab/ai-cybersecurity-human-connection-navigating-the-future-responsibly/" rel="noopener noreferrer"><p class="eyebrow">Video</p><h3>AI, cybersecurity and human connection</h3><p>Two conversations. Primion Lab</p></a>
 <a class="card talk" href="https://www.youtube.com/playlist?list=PLQnBJlUgy9ldRHaQnCg2DAoVQXmlBhz6Y" rel="noopener noreferrer"><p class="eyebrow">Keynotes</p><h3>Recorded talks</h3><p>Playlist on YouTube</p></a>
 <a class="card talk" href="https://raisinggames.itch.io/banfield-penalty-challenge" rel="noopener noreferrer"><p class="eyebrow">Video game</p><h3>Banfield Penalty Challenge</h3><p>A quiz about the club’s history, produced by Federico Winer. On itch.io</p></a>
@@ -97,7 +107,7 @@
 <li><a href="https://theconversation.com/profiles/federico-winer-790690" rel="noopener noreferrer"><span>Author profile</span><small>The Conversation</small></a></li>
 <li><a href="https://riu.austral.edu.ar/handle/123456789/2558" rel="noopener noreferrer" hreflang="es"><span>Video games and esports during the pandemic</span><small>Paper · Universidad Austral · Spanish</small></a></li>
 <li><a href="https://www.bsm.upf.edu/en/master-in-sports-management-and-direction" rel="noopener noreferrer"><span>Master in Sports Management</span><small>Collaborating faculty · UPF Barcelona School of Management</small></a></li>
-<li><a href="https://www.usfq.edu.ec/es/eventos/tras-los-monitores-esports-por-federico-winer" rel="noopener noreferrer" hreflang="es"><span>Tras los monitores: esports</span><small>Talk, 2024 · Universidad San Francisco de Quito · Spanish</small></a></li>
+<li><a href="https://www.usfq.edu.ec/es/eventos/tras-los-monitores-esports-por-federico-winer" rel="noopener noreferrer" hreflang="es"><span>Behind the Screens: Esports</span><small>Talk, 2024 · Universidad San Francisco de Quito · Spanish</small></a></li>
 <li><a href="https://youtube.com/shorts/YFkXoKwdxCg" rel="noopener noreferrer"><span>Doctoral graduation</span><small>Ceremony · Loughborough University</small></a></li>
 </ul>
 </div></section>
@@ -110,7 +120,7 @@
 <li><a href="https://elciudadanoweb.com/federico-winer-para-mi-fontanarrosa-es-lo-que-pushkin-a-rusia-shakespeare-a-inglaterra-o-cervantes-a-espana" rel="noopener noreferrer" hreflang="es"><span>What Fontanarrosa means to Argentina</span><small>Interview · El Ciudadano · Spanish</small></a></li>
 <li><a href="https://www.lacapital.com.ar/la-ciudad/el-aeropuerto-rosario-deberia-llamarse-negro-fontanarrosa-n10294204.html" rel="noopener noreferrer" hreflang="es"><span>An airport named after Fontanarrosa</span><small>Interview · La Capital · Spanish</small></a></li>
 <li><a href="https://www.clarin.com/cultura/festival-fontanarrosa-libro-genio-pelicula-cine-negro-marcaron-cierre_0_pogF53zTbG.html" rel="noopener noreferrer" hreflang="es"><span>The Fontanarrosa Festival</span><small>Report · Clarín · Spanish</small></a></li>
-<li><a href="https://youtu.be/keQUYtNSQlA" rel="noopener noreferrer" hreflang="es"><span>On the book Fontanarrosa ¡Genio!</span><small>Radio interview · La Red · Spanish</small></a></li>
+<li><a href="https://youtu.be/keQUYtNSQlA" rel="noopener noreferrer" hreflang="es"><span>On the book Fontanarrosa Genius!</span><small>Radio interview · La Red · Spanish</small></a></li>
 <li><a href="https://www.facebook.com/share/p/1DdtWK9Vba/" rel="noopener noreferrer"><span>Launch of the Banfield book in Ilfracombe</span><small>Announcement, 2026 · Ilfracombe Town Council</small></a></li>
 </ul>
 </div></section>
@@ -118,18 +128,18 @@
 <h2 id="press-title">Press</h2>
 <ul class="rows">
 <li><a href="https://www.newsweekjapan.jp/stories/world/2019/09/e300_1.php" rel="noopener noreferrer" hreflang="ja"><span>The rise of esports</span><small>Article, 2019 · Newsweek Japan · Japanese</small></a></li>
-<li><a href="https://www.planetfootball.com/in-depth/banfield-tech-the-argentinian-club-looking-to-democratise-football-through-tech" rel="noopener noreferrer"><span>Banfield Tech and football</span><small>Feature, 2021 · Planet Football</small></a></li>
+<li><a href="https://www.planetfootball.com/in-depth/banfield-tech-the-argentinian-club-looking-to-democratise-football-through-tech" rel="noopener noreferrer"><span>Banfield Tech and soccer</span><small>Feature, 2021 · Planet Football</small></a></li>
 <li><a href="https://www.clarin.com/deportes/polideportivo/federico-winer-especialista-argentino-esports-solo-juegos-fenomeno-cultural-mueve-millones_0_Cvqhaz3tl.html" rel="noopener noreferrer" hreflang="es"><span>Esports as a cultural phenomenon</span><small>Interview · Clarín · Spanish</small></a></li>
 <li><a href="https://www.clarin.com/zonales/vive-alemania-creo-primer-videojuego-oficial-equipo-futbol-argentina_0_uEm2mF8zM.html" rel="noopener noreferrer" hreflang="es"><span>The first official video game of an Argentine club</span><small>Feature · Clarín · Spanish</small></a></li>
 <li><a href="https://sportsvenuebusiness.com/2019/08/22/interview-with-federico-winer-business-development-retail-and-consumer-industries-sap" rel="noopener noreferrer"><span>What venues can learn from esports</span><small>Interview, 2019 · Sports Venue Business</small></a></li>
 <li><a href="https://www.indescat.org/news/entrevistem-federico-winer-/?lang=ca" rel="noopener noreferrer" hreflang="ca"><span>Digital processes in sports organizations</span><small>Interview, 2022 · INDESCAT · Catalan</small></a></li>
-<li><a href="https://vimeo.com/126473258" rel="noopener noreferrer"><span>Espíritu de Montjuïc</span><small>Video · Circuit de Catalunya</small></a></li>
+<li><a href="https://vimeo.com/126473258" rel="noopener noreferrer"><span>Spirit of Montjuïc</span><small>Video · Circuit de Catalunya</small></a></li>
 </ul>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <nav class="menu" aria-label="Footer"><a href="#home">Home</a><a href="#apps">Apps</a><a href="#books">Books</a><a href="#talks">Talks</a><a href="#research">Research</a><a href="#writing">Writing</a><a href="#press">Press</a></nav>
-<div class="sign"><img src="brand/fw-logo.svg?v=14" alt="FW" width="28" height="28">
+<div class="sign"><img src="brand/fw-logo.svg?v=15" alt="FW" width="28" height="28">
 <p>Copyright 2026 Federico Winer <span>(<a href="https://www.fedewiner.com">www.fedewiner.com</a>)</span></p>
 <p><a href="mailto:mail@fedewiner.com">mail@fedewiner.com</a></p></div>
 </div></footer>
