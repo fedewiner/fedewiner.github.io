@@ -1,4 +1,4 @@
-/* Personal site of Dr. Federico Winer. No libraries. Google is contacted only after the visitor agrees.
+/* Personal site of Dr. Federico Winer. No libraries. Statistics run unless the visitor switches them off.
    Loaded right after the header, so a saved display choice applies before the page is drawn. */
 (function () {
   "use strict";
@@ -16,10 +16,14 @@
     } catch (e) { /* nothing to do */ }
   });
 
-  // Statistics: Google Tag Manager loads only after the visitor switches it on, on the privacy page (Section 25 TDDDG)
+  // Statistics: Google Tag Manager loads by default. The privacy page switches it off, and Global Privacy Control is respected
   var gtm = doc.currentScript.dataset.gtm;
   function choice(v) {
     try { if (v) localStorage.setItem("statistics", v); return localStorage.getItem("statistics") || v; } catch (e) { return v; }
+  }
+  function allowed() {
+    var v = choice();
+    return v ? v === "yes" : !navigator.globalPrivacyControl;
   }
   function track(name, data) { if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, data)); }
   function startStatistics() {
@@ -40,11 +44,11 @@
     });
   }
   function showState() {
-    var on = choice() === "yes";
+    var on = allowed();
     byId("consent-state").textContent = on ? "Statistics are on." : "Statistics are off.";
     byId("consent-change").textContent = on ? "Switch off" : "Switch on";
   }
-  if (gtm && choice() === "yes") startStatistics();
+  if (gtm && allowed()) startStatistics();
 
   // Menu on small screens
   var burger = byId("menu-button"), menu = byId("menu");
@@ -65,7 +69,7 @@
     if (byId("consent-change")) {
       showState();
       byId("consent-change").addEventListener("click", function () {
-        var on = choice() !== "yes";
+        var on = !allowed();
         choice(on ? "yes" : "no");
         if (on) startStatistics(); else { forget(); location.reload(); }
         showState();
