@@ -28,7 +28,7 @@ h1, h2, h3, h4, p { margin: 0; }
 /* Staatliches has one weight. Never let a browser fake a bold */
 h1, h2, h3, h4, .menu, .eyebrow, .more, .cta, .write label, .direct, .rows span, .panel { font-family: var(--mark); font-weight: 400; font-synthesis: none; }
 h1, h2, h3, h4 { color: var(--ink); text-wrap: balance; }
-h1 { font-size: 2.75rem; font-size: clamp(2.25rem, 12vw, 4rem); line-height: 1; letter-spacing: .005em; }
+h1 { font-size: 3rem; line-height: 1; letter-spacing: .005em; }
 h2 { font-size: 3rem; line-height: 1; }
 h3, h4 { font-size: 1.625rem; line-height: 1.12; letter-spacing: .01em; }
 p { text-wrap: pretty; }
@@ -117,7 +117,8 @@ p { text-wrap: pretty; }
 .spare { position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; }
 .portrait picture { position: relative; display: block; height: 100%; }
 .portrait img { color: transparent; font-size: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.hero h1 { margin-top: 2.25rem; }
+/* The portrait leads. The name is about 1.4 times as wide */
+#name.person { margin-top: 1.75rem; font-size: 2.375rem; letter-spacing: .015em; }
 .social { list-style: none; display: flex; justify-content: center; margin: 1.25rem 0 0; padding: 0; }
 .social li { margin: 0 3px; }
 .social a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink); }
@@ -225,6 +226,11 @@ a.card:hover, .show:hover { border-color: var(--fine); }
 
 /* Footer */
 .foot { margin-top: 5.5rem; padding: 0 1.25rem 2.5rem; text-align: center; font-size: .875rem; color: var(--fine); }
+/* The drawing around the portrait, turned by half: the page closes as it opened */
+.close { position: relative; width: 88px; height: 88px; margin: 3rem auto 4rem; }
+.close .accents { width: 184px; height: 120px; margin: -60px 0 0 -92px; transform: rotate(180deg); }
+.close span { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; background: #000000; border: 3px solid var(--ink); border-radius: 50%; box-shadow: 0 0 0 5px var(--bg); }
+.close span svg { width: 52px; height: 52px; }
 .foot nav { display: flex; flex-wrap: wrap; justify-content: center; max-width: 22rem; margin: 0 auto; font-size: .8125rem; text-transform: lowercase; }
 .foot a { min-width: 44px; padding: 0 .625rem; line-height: 44px; }
 .foot a:hover { color: var(--link); }
@@ -233,7 +239,7 @@ a.card:hover, .show:hover { border-color: var(--fine); }
 @media (min-width: 23rem) { .accents { width: 368px; height: 240px; margin: -120px 0 0 -184px; } .social li { margin: 0 5px; } }
 @media (min-width: 640px) {
   :root { --anchor: 5rem; }
-  h1 { font-size: 5rem; } h2 { font-size: 4rem; }
+  h1, h2 { font-size: 4rem; } #name.person { font-size: 3rem; }
   .hero { padding-top: 4rem; }
   .photo { width: 240px; height: 240px; }
   .accents { width: 460px; height: 300px; margin: -150px 0 0 -230px; }
@@ -265,7 +271,7 @@ a.card:hover, .show:hover { border-color: var(--fine); }
 }
 @media (min-width: 760px) and (max-width: 899px) { :root:has(#large-text:checked) .menu { font-size: 1rem; } :root:has(#large-text:checked) .menu a { padding: 0 .5rem; } }
 @media (min-width: 960px) {
-  h1 { font-size: 6.5rem; } h2 { font-size: 5rem; }
+  h1, h2 { font-size: 5rem; }
   .three, .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card { padding: 1.75rem; }
   .show { padding: 2.25rem; }
