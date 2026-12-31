@@ -16,7 +16,7 @@
     } catch (e) { /* nothing to do */ }
   });
 
-  // Statistics: Google Tag Manager loads only after a yes (Section 25 TDDDG). A no loads nothing
+  // Statistics: Google Tag Manager loads only after the visitor switches it on, on the privacy page (Section 25 TDDDG)
   var gtm = doc.currentScript.dataset.gtm;
   function choice(v) {
     try { if (v) localStorage.setItem("statistics", v); return localStorage.getItem("statistics") || v; } catch (e) { return v; }
@@ -40,27 +40,9 @@
     });
   }
   function showState() {
-    var s = byId("consent-state"), v = choice();
-    if (s) s.textContent = v === "yes" ? "Your choice: Yes." : v === "no" ? "Your choice: No." : "You have not chosen yet.";
-  }
-  function ask() {
-    if (byId("consent")) return;
-    var box = doc.createElement("section");
-    box.id = "consent";
-    box.setAttribute("aria-label", "Statistics");
-    box.innerHTML = '<p>May this site use Google Analytics cookies to count visits and clicks? <a href="privacy.html">Privacy</a></p>' +
-      '<div><button class="cta glass" type="button" value="no">No</button><button class="cta glass" type="button" value="yes">Yes</button></div>';
-    box.addEventListener("click", function (e) {
-      var v = e.target.value;
-      if (!v) return;
-      var was = window.dataLayer;
-      choice(v);
-      box.remove();
-      showState();
-      if (v === "yes") startStatistics();
-      else { forget(); if (was) location.reload(); }
-    });
-    doc.body.appendChild(box);
+    var on = choice() === "yes";
+    byId("consent-state").textContent = on ? "Statistics are on." : "Statistics are off.";
+    byId("consent-change").textContent = on ? "Switch off" : "Switch on";
   }
   if (gtm && choice() === "yes") startStatistics();
 
@@ -80,10 +62,15 @@
   });
 
   doc.addEventListener("DOMContentLoaded", function () {
-    if (gtm && !choice()) ask();
-    showState();
-    var change = byId("consent-change");
-    if (change) change.addEventListener("click", ask);
+    if (byId("consent-change")) {
+      showState();
+      byId("consent-change").addEventListener("click", function () {
+        var on = choice() !== "yes";
+        choice(on ? "yes" : "no");
+        if (on) startStatistics(); else { forget(); location.reload(); }
+        showState();
+      });
+    }
     byId("year").textContent = new Date().getFullYear();
 
     // Cards and rows fade in once. Whatever is already on screen stays still
@@ -119,7 +106,7 @@
         player.addEventListener("click", function (x) { if (x.target === player || x.target.tagName === "BUTTON") player.close(); });
         player.addEventListener("close", function () { player.querySelector(".screen").textContent = ""; });
       }
-      var name = (a.querySelector("h3") || a.querySelector("span")).textContent, out = player.querySelector("a");
+      var name = (a.querySelector("h4") || a.querySelector("span")).textContent, out = player.querySelector("a");
       var frame = doc.createElement("iframe");
       frame.src = a.dataset.play;
       frame.title = name;
