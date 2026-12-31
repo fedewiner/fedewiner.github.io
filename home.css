@@ -196,8 +196,8 @@ a.card:hover { border-color: var(--fine); }
 .copy { display: flex; flex-direction: column; align-items: center; margin-top: 1.25rem; }
 .copy .cta { margin: 0; }
 #copied { min-height: 1.5em; margin-top: .5rem; font-size: .9375rem; }
-/* Three equal cards: one-line titles of the same length, two lines of text */
-.areas h3 { white-space: nowrap; }
+/* Equal cards: one-line titles, two lines of text */
+.areas h3 { font-size: 1.5rem; white-space: nowrap; }
 .areas p { max-width: 18rem; min-height: 3em; }
 
 /* Footer */
