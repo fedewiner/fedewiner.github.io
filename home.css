@@ -65,7 +65,7 @@ p { text-wrap: pretty; }
 .burger span + span { transform: translateY(4px); }
 .burger[aria-expanded="true"] span { transform: rotate(45deg); }
 .burger[aria-expanded="true"] span + span { transform: rotate(-45deg); }
-@media (max-width: 859px) {
+@media (max-width: 959px) {
   .menu { position: absolute; top: 64px; right: .625rem; left: .625rem; max-height: calc(100vh - 80px); overflow: auto; padding: .5rem 1.25rem; background: var(--solid); border: 1px solid var(--rim); border-radius: 22px; box-shadow: inset 0 1px 0 var(--shine), 0 1.25rem 3rem rgba(0, 0, 0, .3); font-size: 1.625rem; color: var(--ink); visibility: hidden; opacity: 0; transform: translateY(-10px) scale(.985); transform-origin: top; }
   @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) { .menu { background: var(--panel); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); } }
   .burger[aria-expanded="true"] + .menu { visibility: visible; opacity: 1; transform: none; }
@@ -136,7 +136,7 @@ p { text-wrap: pretty; }
 .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 2rem; }
 .card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; overflow: hidden; background: var(--card); border: 1px solid var(--rim); border-radius: 18px; box-shadow: inset 0 1px 0 var(--shine); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) { .card { -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); } }
-a.card:hover { border-color: var(--fine); }
+a.card:hover, .show:hover { border-color: var(--fine); }
 .card h3 + p { text-wrap: balance; margin-top: .5rem; font-size: 1rem; }
 .show h3 { font-size: 2.25rem; line-height: 1.02; }
 .show h3 + .eyebrow { margin: .5rem 0 .75rem; font-size: 1.0625rem; }
@@ -228,7 +228,7 @@ a.card:hover { border-color: var(--fine); }
   .foot { margin-top: 7rem; }
   .foot nav { max-width: none; }
 }
-@media (min-width: 860px) {
+@media (min-width: 960px) {
   .bar { top: 12px; width: calc(100% - 1.5rem); max-width: 1080px; margin: 12px auto 0; }
   .bar::before { border: 1px solid var(--rim); border-radius: 28px; box-shadow: inset 0 1px 0 var(--shine); }
   .burger { display: none; }
@@ -243,7 +243,7 @@ a.card:hover { border-color: var(--fine); }
   .hero { padding-top: 4rem; }
   .lead { padding-top: 6rem; }
 }
-@media (min-width: 860px) and (max-width: 1023px) { :root:has(#large-text:checked) .menu { font-size: 1rem; } :root:has(#large-text:checked) .menu a { padding: 0 .5rem; } }
+@media (min-width: 960px) and (max-width: 1139px) { :root:has(#large-text:checked) .menu { font-size: 1rem; } :root:has(#large-text:checked) .menu a { padding: 0 .5rem; } }
 @media (min-width: 960px) {
   h1 { font-size: 6.5rem; } h2 { font-size: 5rem; }
   .three, .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -261,14 +261,14 @@ a.card:hover { border-color: var(--fine); }
   .reveal { opacity: 0; transform: translateY(18px); }
   .reveal.shown { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
   @media (hover: hover) {
-    a.card:hover { transform: translateY(-4px); }
-    a.card::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; background: linear-gradient(105deg, transparent, var(--sheen), transparent); transform: translateX(-120%); }
-    a.card:hover::after { transform: translateX(290%); transition: transform .9s ease; }
+    a.card:hover, .show:hover { transform: translateY(-4px); }
+    a.card::after, .show::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; background: linear-gradient(105deg, transparent, var(--sheen), transparent); transform: translateX(-120%); }
+    a.card:hover::after, .show:hover::after { transform: translateX(290%); transition: transform .9s ease; }
     .social a { transition: transform .25s ease, color .2s ease, border-color .2s ease; }
     .social a:hover { transform: translateY(-2px); }
   }
 }
-@media (max-width: 859px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 959px) and (prefers-reduced-motion: no-preference) {
   .menu { transition: opacity .22s ease, transform .3s cubic-bezier(.2, .7, .2, 1), visibility 0s .3s; }
   .burger[aria-expanded="true"] + .menu { transition-delay: 0s; }
 }
