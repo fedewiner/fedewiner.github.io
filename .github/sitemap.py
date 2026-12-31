@@ -12,6 +12,7 @@ import subprocess
 import sys
 from html import escape
 from pathlib import Path
+from urllib.parse import urljoin
 
 
 def git(folder, *args):
@@ -38,17 +39,18 @@ def main():
     folders = [Path(f) for f in sys.argv[1:]]
     entries, dates = [], {}
     for folder in folders:
-        pages = sorted(folder.glob("*.html"), key=lambda p: (p.name != "index.html", p.name))
+        pages = sorted((p for p in folder.rglob("*.html") if ".git" not in p.parts),
+                       key=lambda p: (len(p.relative_to(folder).parts), p.name != "index.html", str(p)))
         for page in pages:
             text = page.read_text(encoding="utf-8")
             loc = re.search(r'<link rel="canonical" href="([^"]+)"', text)
             if not loc or re.search(r'<meta name="robots" content="[^"]*noindex', text):
                 continue
-            loc, day = loc.group(1), changed(folder, page.name)
-            image = re.search(r'<img src="(images/profile[^"?]*)', text)
+            loc, day = loc.group(1), changed(folder, page.relative_to(folder).as_posix())
+            image = re.search(r'<main.*?<img src="((?:\.\./)*images/(?:profile|[\w-]+-cover)[^"?]*)', text, re.S)
             dates[loc] = day
             entries.append(f"<url><loc>{escape(loc)}</loc>" + (f"<lastmod>{day}</lastmod>" if day else "")
-                           + (f"<image:image><image:loc>{escape(loc + image.group(1))}</image:loc></image:image>" if image else "")
+                           + (f"<image:image><image:loc>{escape(urljoin(loc, image.group(1)))}</image:loc></image:image>" if image else "")
                            + "</url>\n")
     if not entries:
         sys.exit("no pages found, sitemap not written")
