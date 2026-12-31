@@ -175,6 +175,9 @@ a.card:hover { border-color: var(--fine); }
 .player p a, .player button { min-height: 44px; padding: 0 .5rem; border: 0; background: none; color: var(--ink); font: inherit; letter-spacing: inherit; line-height: 44px; cursor: pointer; }
 .player p a:hover, .player button:hover { color: var(--link); }
 
+.show .shops { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: auto; padding-top: 1.5rem; }
+.shops .cta { margin: 0; }
+
 /* The one orange button. Black on orange reads well in both themes */
 .cta.hot { background: var(--accent); border: 1px solid transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); color: #000000; }
 .cta.hot:hover, .cta.hot:focus-visible { background: #FF7F50; border-color: transparent; color: #000000; }
