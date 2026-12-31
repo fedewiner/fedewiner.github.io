@@ -53,6 +53,35 @@
       });
     }
 
+    // Videos play in a window on this page. YouTube or Vimeo is contacted only after the click
+    var player = null;
+    doc.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-play]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !window.HTMLDialogElement) return;
+      e.preventDefault();
+      if (!player) {
+        player = doc.createElement("dialog");
+        player.className = "player";
+        player.innerHTML = '<div class="screen"></div><p><a rel="noopener noreferrer"></a><button type="button">Close</button></p>';
+        doc.body.appendChild(player);
+        player.addEventListener("click", function (x) { if (x.target === player || x.target.tagName === "BUTTON") player.close(); });
+        player.addEventListener("close", function () { player.querySelector(".screen").textContent = ""; });
+      }
+      var name = (a.querySelector("h3") || a.querySelector("span")).textContent, out = player.querySelector("a");
+      var frame = doc.createElement("iframe");
+      frame.src = a.dataset.play;
+      frame.title = name;
+      frame.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      player.setAttribute("aria-label", name);
+      player.classList.toggle("tall", a.hasAttribute("data-tall"));
+      player.querySelector(".screen").appendChild(frame);
+      out.href = a.href;
+      out.textContent = /vimeo/.test(a.href) ? "Open in Vimeo" : "Open in YouTube";
+      player.showModal();
+    });
+
     var copy = byId("copy");
     if (copy) copy.addEventListener("click", function () {
       var done = byId("copied"), address = copy.dataset.address;
