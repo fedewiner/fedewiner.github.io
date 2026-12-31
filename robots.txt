@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fedewiner.github.io/sitemap.xml
