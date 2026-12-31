@@ -33,7 +33,7 @@ h2 { font-size: 3rem; line-height: 1; }
 /* Five levels. Brand capitals: page, section, sub-section. Below that the text font, in mixed case, so products never
    compete with sections: product, card and list entry, then description and label */
 h3 { font-size: 1.625rem; line-height: 1.12; letter-spacing: .01em; }
-h4, .show h2, .area h3, .points h2, .rows span { font: 600 1.1875rem/1.25 var(--sans); letter-spacing: -.012em; }
+h4, .show h2, .show h3, .area h3, .points h2, .rows span { font: 600 1.1875rem/1.25 var(--sans); letter-spacing: -.012em; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 .wrap { width: calc(100% - 2.5rem); max-width: 1080px; margin: 0 auto; }
@@ -143,8 +143,8 @@ p { text-wrap: pretty; }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) { .card { -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); } }
 a.card:hover, .show:hover { border-color: var(--fine); }
 .card h4 + p, .card h3 + p { text-wrap: balance; margin-top: .5rem; font-size: 1rem; }
-.show h4, .show h2 { font-size: 1.4375rem; line-height: 1.2; letter-spacing: -.018em; }
-.show h4 + .eyebrow, .show h2 + .eyebrow { margin: .375rem 0 .625rem; font-size: 1rem; }
+.show h4, .show h3, .show h2 { font-size: 1.4375rem; line-height: 1.2; letter-spacing: -.018em; }
+.show h4 + .eyebrow, .show h3 + .eyebrow, .show h2 + .eyebrow { margin: .375rem 0 .625rem; font-size: 1rem; }
 .more { margin-top: auto; padding-top: 1.25rem; color: var(--link); font-size: 1.1875rem; letter-spacing: .02em; }
 /* The app and book marks are white and orange, so their tile stays dark in both themes */
 .icon { width: 112px; height: 112px; margin-bottom: 1.75rem; border-radius: 26px; overflow: hidden; background: #1b1b1e;
@@ -184,7 +184,7 @@ a.card:hover, .show:hover { border-color: var(--fine); }
 .cover img { display: block; width: auto; height: auto; max-width: 100%; }
 .show .cover { display: flex; align-items: flex-end; height: 192px; margin-bottom: 1.75rem; }
 .show .cover img { height: 192px; border-radius: 4px; box-shadow: 0 0 0 1px var(--rim), 0 .5rem 1.25rem rgba(0, 0, 0, .3); }
-.show h4 + p, .show h2 + .eyebrow + p { margin-top: .5rem; }
+.show h4 + p, .show h3 + .eyebrow + p, .show h2 + .eyebrow + p { margin-top: .5rem; }
 .badge { margin-top: .625rem; font-size: .875rem; color: var(--fine); }
 .product { text-align: left; padding-top: 1.25rem; }
 .product h1 { font-size: min(2.75rem, 11vw); }
@@ -239,7 +239,7 @@ a.card:hover, .show:hover { border-color: var(--fine); }
 .sub > h3 a:hover { color: var(--link); }
 .sub > h3::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .4em; background: var(--accent); vertical-align: .12em; }
 .sub .grid, .sub .rows, .sub .letter { margin-top: 1.25rem; }
-.sub .letter + .rows { margin-top: 1.5rem; }
+.sub .letter + .rows, .grid + .rows { margin-top: 1.5rem; }
 .store { padding-top: 3rem; }
 
 /* The one orange button. Black on orange reads well in both themes */
@@ -325,7 +325,7 @@ a.card:hover, .show:hover { border-color: var(--fine); }
   .three, .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card { padding: 1.75rem; }
   .show { padding: 2.25rem; }
-  .show h4, .show h2 { font-size: 1.5625rem; }
+  .show h4, .show h3, .show h2 { font-size: 1.5625rem; }
   .icon { width: 128px; height: 128px; border-radius: 29px; }
 }
 /* Motion: transform and opacity only, and none at all when the device asks for less */
@@ -371,5 +371,5 @@ a.card:hover, .show:hover { border-color: var(--fine); }
   .rows { column-gap: 2.5rem; }
   .icon { width: 72px; height: 72px; margin-bottom: 1rem; border-radius: 17px; }
   .close { margin: 1rem auto 1.5rem; }
-  .back, .shopfront form { display: none !important; } .split { grid-template-columns: 11rem minmax(0, 1fr); } .split.even { grid-template-columns: repeat(2, minmax(0, 1fr)); } .show .cover, .show .cover img { height: 110px; } .quote { break-inside: avoid; }
+  .back, .shopfront form { display: none !important; } .split { grid-template-columns: 11rem minmax(0, 1fr); } .split.even { grid-template-columns: repeat(2, minmax(0, 1fr)); } .show .cover, .show .cover img { height: 110px; } .cover img { box-shadow: 0 0 0 1px var(--line) !important; } .foot { break-inside: avoid; } .preview { max-width: 25rem; margin-top: 1.25rem; } .split.even .cover img { max-width: 19rem; } .foot { margin-top: 1rem; } .quote { break-inside: avoid; }
 }
