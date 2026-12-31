@@ -3,20 +3,20 @@
 @font-face { font-family: "Staatliches"; src: url("fonts/Staatliches-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 :root {
   color-scheme: dark; --bg: #000000; --card: rgba(24, 24, 27, .62); --line: #2C2C2E; --ink: #FFFFFF; --body: #A1A1A6; --fine: #8E8E93; --link: #EC6637;
-  --glass: rgba(255, 255, 255, .08); --bar: rgba(16, 16, 18, .8); --panel: rgba(28, 28, 31, .84); --rim: rgba(255, 255, 255, .2); --shine: rgba(255, 255, 255, .26); --solid: #161618; --control: #8E8E93; --orb: rgba(236, 102, 55, .13); --mist: rgba(255, 255, 255, .05); --sheen: rgba(255, 255, 255, .09);
+  --glass: rgba(255, 255, 255, .08); --bar: rgba(16, 16, 18, .8); --panel: rgba(28, 28, 31, .84); --rim: rgba(255, 255, 255, .2); --shine: rgba(255, 255, 255, .26); --solid: #161618; --control: #8E8E93; --orb: #1F0D07; --mist: #0D0D0D; --sheen: rgba(255, 255, 255, .09);
   --accent: #EC6637;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
   --mark: "Staatliches", "Arial Narrow", -apple-system, system-ui, sans-serif;
   --anchor: 4.5rem;
 }
 @media (prefers-color-scheme: light) { :root { color-scheme: light; --bg: #FFFFFF; --card: rgba(245, 245, 247, .72); --line: #D2D2D7; --ink: #000000; --body: #424245; --fine: #636366; --link: #B23F14;
-  --glass: rgba(255, 255, 255, .6); --bar: rgba(255, 255, 255, .82); --panel: rgba(255, 255, 255, .86); --rim: rgba(0, 0, 0, .16); --shine: #FFFFFF; --solid: #FFFFFF; --control: #76767B; --orb: rgba(236, 102, 55, .12); --mist: rgba(0, 0, 0, .05); --sheen: rgba(255, 255, 255, .75); } }
+  --glass: rgba(255, 255, 255, .6); --bar: rgba(255, 255, 255, .82); --panel: rgba(255, 255, 255, .86); --rim: rgba(0, 0, 0, .16); --shine: #FFFFFF; --solid: #FFFFFF; --control: #76767B; --orb: #FDEDE7; --mist: #F2F2F2; --sheen: rgba(255, 255, 255, .75); } }
 :root:has(#mode-light:checked) { color-scheme: light; --bg: #FFFFFF; --card: rgba(245, 245, 247, .72); --line: #D2D2D7; --ink: #000000; --body: #424245; --fine: #636366; --link: #B23F14;
-  --glass: rgba(255, 255, 255, .6); --bar: rgba(255, 255, 255, .82); --panel: rgba(255, 255, 255, .86); --rim: rgba(0, 0, 0, .16); --shine: #FFFFFF; --solid: #FFFFFF; --control: #76767B; --orb: rgba(236, 102, 55, .12); --mist: rgba(0, 0, 0, .05); --sheen: rgba(255, 255, 255, .75); }
+  --glass: rgba(255, 255, 255, .6); --bar: rgba(255, 255, 255, .82); --panel: rgba(255, 255, 255, .86); --rim: rgba(0, 0, 0, .16); --shine: #FFFFFF; --solid: #FFFFFF; --control: #76767B; --orb: #FDEDE7; --mist: #F2F2F2; --sheen: rgba(255, 255, 255, .75); }
 :root:has(#mode-dark:checked) { color-scheme: dark; --bg: #000000; --card: rgba(24, 24, 27, .62); --line: #2C2C2E; --ink: #FFFFFF; --body: #A1A1A6; --fine: #8E8E93; --link: #EC6637;
-  --glass: rgba(255, 255, 255, .08); --bar: rgba(16, 16, 18, .8); --panel: rgba(28, 28, 31, .84); --rim: rgba(255, 255, 255, .2); --shine: rgba(255, 255, 255, .26); --solid: #161618; --control: #8E8E93; --orb: rgba(236, 102, 55, .13); --mist: rgba(255, 255, 255, .05); --sheen: rgba(255, 255, 255, .09); }
-@media (prefers-contrast: more) { :root:root:root { --body: var(--ink); --fine: var(--ink); --line: var(--ink); --rim: var(--ink); --control: var(--ink); --glass: var(--bg); --bar: var(--bg); --panel: var(--bg); --card: var(--bg); --solid: var(--bg); --orb: transparent; --mist: transparent; --sheen: transparent; } }
-:root:root:has(#more-contrast:checked) { --body: var(--ink); --fine: var(--ink); --line: var(--ink); --rim: var(--ink); --control: var(--ink); --glass: var(--bg); --bar: var(--bg); --panel: var(--bg); --card: var(--bg); --solid: var(--bg); --orb: transparent; --mist: transparent; --sheen: transparent; }
+  --glass: rgba(255, 255, 255, .08); --bar: rgba(16, 16, 18, .8); --panel: rgba(28, 28, 31, .84); --rim: rgba(255, 255, 255, .2); --shine: rgba(255, 255, 255, .26); --solid: #161618; --control: #8E8E93; --orb: #1F0D07; --mist: #0D0D0D; --sheen: rgba(255, 255, 255, .09); }
+@media (prefers-contrast: more) { :root:root:root { --body: var(--ink); --fine: var(--ink); --line: var(--ink); --rim: var(--ink); --control: var(--ink); --glass: var(--bg); --bar: var(--bg); --panel: var(--bg); --card: var(--bg); --solid: var(--bg); --orb: var(--bg); --mist: var(--bg); --sheen: transparent; } }
+:root:root:has(#more-contrast:checked) { --body: var(--ink); --fine: var(--ink); --line: var(--ink); --rim: var(--ink); --control: var(--ink); --glass: var(--bg); --bar: var(--bg); --panel: var(--bg); --card: var(--bg); --solid: var(--bg); --orb: var(--bg); --mist: var(--bg); --sheen: transparent; }
 :root:has(#large-text:checked) { font-size: 125%; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -102,12 +102,13 @@ p { text-wrap: pretty; }
 /* Hero */
 #home, .part { scroll-margin-top: var(--anchor); }
 .hero { position: relative; text-align: center; padding: 2.5rem 0 0; }
-/* Soft light behind the glass. Plain gradients, so there is nothing to blur or repaint */
+/* Soft light behind the glass. Opaque colors that end in the page color: Safari ignores transparency in
+   gradients when it saves a PDF and would paint solid discs. For the same reason they never overlap */
 .hero::before, .part::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
-.hero::before { left: 0; right: 0; top: -56px; height: 34rem; background: radial-gradient(closest-side, var(--orb), transparent) calc(50% - 9rem) 0 / 34rem 34rem no-repeat, radial-gradient(closest-side, var(--mist), transparent) calc(50% + 11rem) 2rem / 28rem 28rem no-repeat; }
+.hero::before { left: 0; right: 0; top: -56px; height: 36rem; background: radial-gradient(closest-side, var(--orb), var(--bg)) center 0 / 36rem 36rem no-repeat; }
 .part { position: relative; }
-.part::before { left: 0; right: 0; top: 4rem; height: 36rem; background: radial-gradient(closest-side, var(--orb), transparent) calc(50% + 26rem) 0 / 36rem 36rem no-repeat; }
-.part:nth-of-type(odd)::before { background: radial-gradient(closest-side, var(--mist), transparent) calc(50% - 26rem) 0 / 36rem 36rem no-repeat; }
+.part::before { left: 0; right: 0; top: 4rem; height: 36rem; background: radial-gradient(closest-side, var(--orb), var(--bg)) calc(50% + 26rem) 0 / 36rem 36rem no-repeat; }
+.part:nth-of-type(odd)::before { background: radial-gradient(closest-side, var(--mist), var(--bg)) calc(50% - 26rem) 0 / 36rem 36rem no-repeat; }
 .photo { position: relative; width: 200px; height: 200px; margin: 0 auto; }
 .accents { position: absolute; left: 50%; top: 50%; width: 320px; height: 208px; margin: -104px 0 0 -160px; }
 .accents .hot { fill: var(--accent); }
@@ -284,12 +285,14 @@ a.card:hover, .show:hover { border-color: var(--fine); }
   a, .cta { transition: color .2s ease, border-color .2s ease; }
   .burger span { transition: transform .3s cubic-bezier(.3, .7, .2, 1); }
   .card { transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .2s ease; }
-  .reveal { opacity: 0; transform: translateY(18px); }
-  .reveal.shown { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  /* A short rise when a card scrolls in. It never hides anything, so a PDF or a screenshot is always complete */
+  .rise { animation: rise .55s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes rise { from { transform: translateY(18px); } }
   @media (hover: hover) {
     a.card:hover, .show:hover { transform: translateY(-4px); }
-    a.card::after, .show::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; background: linear-gradient(105deg, transparent, var(--sheen), transparent); transform: translateX(-120%); }
-    a.card:hover::after, .show:hover::after { transform: translateX(290%); transition: transform .9s ease; }
+    a.card:hover::after, .show:hover::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; pointer-events: none; background: linear-gradient(105deg, transparent, var(--sheen), transparent); transform: translateX(-120%); }
+    a.card:hover::after, .show:hover::after { animation: sheen .9s ease; }
+    @keyframes sheen { from { transform: translateX(-120%); } to { transform: translateX(290%); } }
     .social a { transition: transform .25s ease, color .2s ease, border-color .2s ease; }
     .social a:hover { transform: translateY(-2px); }
   }
@@ -302,3 +305,21 @@ a.card:hover, .show:hover { border-color: var(--fine); }
   .glass, .bar::before, .menu, .card { background: var(--solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (forced-colors: active) { .modes input:checked + span { outline: 3px solid Highlight; outline-offset: -4px; } .switch input::before { background: ButtonText; } }
+
+/* Print and "Save as PDF" from the print window: light, compact, nothing cut in half */
+@media print {
+  :root:root:root:root:root { color-scheme: light; --bg: #FFFFFF; --card: rgba(245, 245, 247, .72); --line: #D2D2D7; --ink: #000000; --body: #424245; --fine: #636366; --link: #B23F14;
+  --glass: rgba(255, 255, 255, .6); --bar: rgba(255, 255, 255, .82); --panel: rgba(255, 255, 255, .86); --rim: rgba(0, 0, 0, .16); --shine: #FFFFFF; --solid: #FFFFFF; --control: #76767B; --orb: #FDEDE7; --mist: #F2F2F2; --sheen: rgba(255, 255, 255, .75); --card: #F5F5F7; font-size: 11px; }
+  @page { margin: 14mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .bar, .skip, .panel, .player, .foot nav, .copy, .hero::before, .part::before { display: none !important; }
+  .wrap { width: 100%; max-width: none; }
+  .hero { padding-top: 2.5rem; } .part { padding-top: 3rem; } .sub { padding-top: 1.75rem; } .foot { margin-top: 2rem; padding-bottom: 0; }
+  h2, .sub > h3 { break-after: avoid; page-break-after: avoid; }
+  .card, .rows li, .close { break-inside: avoid; page-break-inside: avoid; }
+  .card { box-shadow: none; padding: 1.25rem; }
+  .two, .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three, .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rows { column-gap: 2.5rem; }
+  .icon { width: 72px; height: 72px; margin-bottom: 1rem; border-radius: 17px; }
+  .close { margin: 1rem auto 1.5rem; }
+}

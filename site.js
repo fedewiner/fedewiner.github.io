@@ -77,22 +77,19 @@
     }
     byId("year").textContent = new Date().getFullYear();
 
-    // Cards and rows fade in once. Whatever is already on screen stays still
+    // Cards and rows rise a little when they scroll in. They are never hidden, so PDF exports stay complete
     if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       var seen = new IntersectionObserver(function (list) {
         list.forEach(function (x) {
-          if (!x.isIntersecting && x.boundingClientRect.top > 0) return;
-          x.target.classList.add("shown");
+          if (!x.isIntersecting) return;
           seen.unobserve(x.target);
+          x.target.classList.add("rise");
         });
-      }, { rootMargin: "0px 0px -6% 0px" });
+      });
       doc.querySelectorAll(".part h2, .card, .rows li").forEach(function (el) {
         if (el.getBoundingClientRect().top < innerHeight) return;
-        el.classList.add("reveal");
         seen.observe(el);
-        el.addEventListener("transitionend", function (e) {
-          if (e.target === el && e.propertyName === "opacity") el.classList.remove("reveal", "shown");
-        });
+        el.addEventListener("animationend", function (e) { if (e.target === el) el.classList.remove("rise"); });
       });
     }
 
