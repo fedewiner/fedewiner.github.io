@@ -97,9 +97,9 @@
       var get = function (k) { return String(data.get(k) || "").trim(); };
       // No endpoint yet: open the visitor's mail app with the message filled in
       if (form.action.indexOf("mailto:") === 0) {
-        location.href = form.action + "?subject=" + encodeURIComponent("Message from " + get("name")) +
-          "&body=" + encodeURIComponent(get("message") + "\n\n" + [get("name"), get("email"), get("phone")].filter(Boolean).join("\n"));
-        say.textContent = "Your mail app should open now. If not, use the address below.";
+        location.href = form.action + "?subject=" + encodeURIComponent("Message from fedewiner.com") +
+          "&body=" + encodeURIComponent(get("message") + "\n\n" + get("email"));
+        say.textContent = "Your mail app should open now. If not, use the address above.";
         return;
       }
       send.disabled = true;
@@ -109,7 +109,7 @@
         form.reset();
         say.textContent = "Sent. Thank you.";
       }).catch(function () {
-        say.textContent = "That didn’t work. Please use the address below.";
+        say.textContent = "That didn’t work. Please use the address above.";
       }).then(function () { send.disabled = false; });
     });
   });
