@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech specs, Ganche documentation</title>
+<meta name="description" content="Requirements, plans, services and limits of Ganche.">
+<link rel="canonical" href="https://www.fedewiner.com/apps/ganche/documentation/specs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tech specs, Ganche documentation">
+<meta property="og:description" content="Requirements, plans, services and limits of Ganche.">
+<meta property="og:url" content="https://www.fedewiner.com/apps/ganche/documentation/specs/">
+<meta property="og:image" content="https://www.fedewiner.com/images/ganche-share.jpg?v=35">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Ganche icon beside the words: Every chat. One calm inbox.">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="fedewiner.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBFD">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0D10">
+<link rel="icon" type="image/svg+xml" href="../../../../brand/ganche/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../../brand/ganche/favicon-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../../../../brand/ganche/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../../brand/ganche/favicon-32.png">
+<link rel="apple-touch-icon" href="../../../../brand/ganche/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../../site.css?v=35">
+<script src="../../../../site.js?v=35" data-gtm=""></script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<a class="fw" href="../../../../" aria-label="Home"><svg viewBox="170 262 684 452" aria-hidden="true" focusable="false"><path fill="currentColor" d="M192 611.32H248.46V476.59H394.94V428.69H248.46V341.66H406.27V292.68H192ZM493.91 611.32H558.06L606.61 426.98C611.31 409.44 615.37 390.41 619.86 369.24C624.35 390.41 628.42 409.44 633.12 426.98L681.88 611.32H745.82L832 292.68H772.12L730 464.4C723.58 491.99 717.59 519.58 712.03 546.95C706.26 519.58 700.06 491.99 693.21 464.4L649.8 292.68H590.14L546.3 464.4C539.46 492.2 533.26 520 527.48 548.02C522.14 520 516.15 492.2 509.73 464.4L467.61 292.68H407.94Z"/><path fill="var(--accent)" d="M192 715.32A32 32 0 0 1 224 683.32L800 683.32A32 32 0 0 1 832 715.32L832 715.32A32 32 0 0 1 800 747.32L224 747.32A32 32 0 0 1 192 715.32Z"/></svg></a>
+<nav class="menu" id="menu" aria-label="Main"><a href="../../../../business/">Business</a><a href="../../../../research/">Research</a><a href="../../../../arts/">Arts</a><a href="../../../../talks/">Talks</a><a href="../../../../shop.html">Shop</a><a class="only-small" href="../../../../contact.html">Contact Me</a></nav>
+<button class="round" id="mode" type="button" aria-label="Switch between light and dark" hidden><svg class="line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></g><path class="moon" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg></button>
+<a class="ask" href="../../../../contact.html">Contact Me</a>
+<button class="round burger" id="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" hidden><span></span><span></span></button>
+</header>
+<main id="main">
+<div class="wrap guide">
+<details class="toc" open><summary>Contents</summary>
+<p class="title"><img class="icon" src="../../../../brand/ganche/logo.svg?v=35" alt="" width="28" height="28"><a href="../../../../apps/ganche/">Ganche</a></p>
+<p class="find" hidden><input type="search" id="find" placeholder="Search this guide" aria-label="Search this guide" data-index="../../../../apps/ganche/documentation/index.json?v=35" data-root="../../../../apps/ganche/"></p>
+<nav aria-label="Contents"><ul id="toc-list">
+<li><a href="../../../../apps/ganche/documentation/">Overview</a></li>
+<li><a href="../../../../apps/ganche/documentation/getting-started/">Getting started</a></li>
+<li><a href="../../../../apps/ganche/documentation/features/">Features</a></li>
+<li><a href="./" aria-current="page">Tech specs</a><ul><li><a href="#requirements">Requirements</a></li><li><a href="#plans">Basic and Pro</a></li><li><a href="#services">Services</a></li></ul></li>
+<li><a href="../../../../apps/ganche/documentation/faq/">Questions and answers</a></li>
+<li><a href="../../../../apps/ganche/documentation/changelog/">Release notes</a></li>
+<li><a href="../../../../apps/ganche/support/">Support</a></li>
+<li><a href="../../../../apps/ganche/privacy/">Privacy</a></li>
+</ul><ul id="found" class="found" aria-live="polite" hidden></ul></nav>
+</details>
+<article class="prose">
+<p class="label">Ganche guide</p>
+<h1 id="name">Tech specs</h1>
+<p class="lead">What Ganche needs, and what each plan includes.</p>
+<section aria-labelledby="requirements"><h2 id="requirements">Requirements</h2>
+<div class="scroll"><table>
+<tbody>
+<tr>
+<td>iPhone</td>
+<td>iOS 26 or later</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>An account on a service that lets other apps in. Ganche itself has none</td>
+</tr>
+<tr>
+<td>Apple Intelligence</td>
+<td>For summaries, suggested replies and written drafts. Everything else works without it</td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>English, German, Spanish</td>
+</tr>
+</tbody>
+</table></div></section>
+<section aria-labelledby="plans"><h2 id="plans">Basic and Pro</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Basic</th>
+<th>Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>Free</td>
+<td>$2.99 a month in the United States</td>
+</tr>
+<tr>
+<td>Accounts</td>
+<td>3</td>
+<td>Up to 12</td>
+</tr>
+<tr>
+<td>Automations</td>
+<td>3</td>
+<td>Up to 25</td>
+</tr>
+<tr>
+<td>Folders</td>
+<td>3</td>
+<td>Any number</td>
+</tr>
+<tr>
+<td>Locked folders and accounts</td>
+<td>–</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Send later, reminders, transcripts</td>
+<td>–</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Repeating tasks count as automations. Subscribe in Settings, under Ganche Pro. Cancel in your Apple Account. When Pro ends, your first 3 accounts and automations go on. The others rest and keep their messages and settings.</p></section>
+<section aria-labelledby="services"><h2 id="services">Services</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Messages</th>
+<th>Photos, files, voice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Matrix</td>
+<td>Yes, except encrypted rooms</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Bluesky</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Mastodon</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Mattermost</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Nextcloud Talk</td>
+<td>Yes</td>
+<td>Voice notes, receive only</td>
+</tr>
+<tr>
+<td>Telegram</td>
+<td>Its own web page, apart from the inbox</td>
+<td>On that page</td>
+</tr>
+<tr>
+<td>WhatsApp</td>
+<td>Ganche opens WhatsApp with your text, and you send it there</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="learn" aria-labelledby="learn"><h2 id="learn">Want to learn more?</h2><ul><li><a class="next" href="../../../../apps/ganche/documentation/#services">How the services work</a></li><li><a class="next" href="../../../../apps/ganche/documentation/faq/">Questions and answers</a></li></ul></section>
+<p class="require">Ganche 1.0. Requires iOS 26 or later. Updated January 1, 2027.</p>
+<nav class="turn" aria-label="Previous and next page"><a href="../../../../apps/ganche/documentation/features/"><small>Previous</small>Features</a><a class="next" href="../../../../apps/ganche/documentation/faq/"><small>Next</small>Questions and answers</a></nav>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<nav aria-label="Footer"><a href="../../../../">Home</a><a href="../../../../business/">Business</a><a href="../../../../research/">Research</a><a href="../../../../arts/">Arts</a><a href="../../../../talks/">Talks</a><a href="../../../../shop.html">Shop</a><a href="../../../../contact.html">Contact</a><a href="../../../../privacy.html">Privacy</a></nav>
+<p class="options" id="options" hidden><button type="button" id="large-text" aria-pressed="false">Larger text</button><button type="button" id="more-contrast" aria-pressed="false">More contrast</button></p>
+<p>© <span id="year">2027</span> fedewiner.com</p>
+</div></footer>
+</body>
+</html>

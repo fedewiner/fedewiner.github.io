@@ -1,20 +1,32 @@
 /* Personal site of Dr. Federico Winer. No libraries. Statistics run unless the visitor switches them off.
-   Loaded right after the header, so a saved display choice applies before the page is drawn. */
+   Loaded in the head, so a saved display choice applies before the page is drawn. */
 (function () {
   "use strict";
   var doc = document, byId = function (id) { return doc.getElementById(id); };
 
-  // Display settings: remembered in this browser only
-  var fields = ["mode-auto", "mode-light", "mode-dark", "large-text", "more-contrast"].map(byId);
+  // Light, dark, larger text and more contrast: remembered in this browser only
+  var root = doc.documentElement, look = { mode: "", large: false, contrast: false };
   try {
-    var saved = JSON.parse(localStorage.getItem("display") || "[]");
-    if (saved.length) fields.forEach(function (f) { f.checked = saved.indexOf(f.id) > -1; });
+    var old = JSON.parse(localStorage.getItem("display") || "[]"); // the format before version 35
+    if (old.length) {
+      look = { mode: old.indexOf("mode-dark") > -1 ? "dark" : old.indexOf("mode-light") > -1 ? "light" : "", large: old.indexOf("large-text") > -1, contrast: old.indexOf("more-contrast") > -1 };
+      localStorage.removeItem("display");
+      localStorage.setItem("look", JSON.stringify(look));
+    }
+    look = Object.assign(look, JSON.parse(localStorage.getItem("look") || "{}"));
   } catch (e) { /* storage is off: the device setting applies */ }
-  byId("settings").addEventListener("change", function () {
-    try {
-      localStorage.setItem("display", JSON.stringify(fields.filter(function (f) { return f.checked; }).map(function (f) { return f.id; })));
-    } catch (e) { /* nothing to do */ }
-  });
+  function applyLook() {
+    if (look.mode) root.dataset.theme = look.mode; else delete root.dataset.theme;
+    root.classList.toggle("large-text", look.large);
+    root.classList.toggle("more-contrast", look.contrast);
+  }
+  function setLook(change) {
+    Object.assign(look, change);
+    applyLook();
+    try { localStorage.setItem("look", JSON.stringify(look)); } catch (e) { /* nothing to do */ }
+  }
+  root.classList.add("js");
+  applyLook();
 
   // Statistics: Google Tag Manager loads by default. The privacy page switches it off, and Global Privacy Control is respected
   var gtm = doc.currentScript.dataset.gtm;
@@ -50,22 +62,37 @@
   }
   if (gtm && allowed()) startStatistics();
 
-  // Menu on small screens
-  var burger = byId("menu-button"), menu = byId("menu");
-  function setMenu(open) {
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  }
-  var isOpen = function () { return burger.getAttribute("aria-expanded") === "true"; };
-  burger.addEventListener("click", function () { setMenu(!isOpen()); });
-  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-  doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) { setMenu(false); burger.focus(); } });
-  doc.addEventListener("click", function (e) { if (isOpen() && !e.target.closest(".bar")) setMenu(false); });
-  doc.querySelector(".bar").addEventListener("focusout", function (e) {
-    if (isOpen() && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false);
-  });
-
   doc.addEventListener("DOMContentLoaded", function () {
+    // Light and dark. Back on the device's own setting, the choice is forgotten, so the page follows the device again
+    var device = matchMedia("(prefers-color-scheme: dark)"), mode = byId("mode");
+    mode.hidden = byId("options").hidden = false;
+    mode.addEventListener("click", function () {
+      var dark = look.mode ? look.mode === "dark" : device.matches;
+      setLook({ mode: dark === device.matches ? (dark ? "light" : "dark") : "" });
+    });
+    [["large-text", "large"], ["more-contrast", "contrast"]].forEach(function (x) {
+      var button = byId(x[0]), show = function () { button.setAttribute("aria-pressed", String(look[x[1]])); };
+      show();
+      button.addEventListener("click", function () { var c = {}; c[x[1]] = !look[x[1]]; setLook(c); show(); });
+    });
+
+    // Menu on small screens
+    var burger = byId("menu-button"), menu = byId("menu");
+    burger.hidden = false;
+    function setMenu(open) {
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.classList.toggle("open", open);
+    }
+    var isOpen = function () { return burger.getAttribute("aria-expanded") === "true"; };
+    burger.addEventListener("click", function () { setMenu(!isOpen()); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) { setMenu(false); burger.focus(); } });
+    doc.addEventListener("click", function (e) { if (isOpen() && !e.target.closest(".bar")) setMenu(false); });
+    doc.querySelector(".bar").addEventListener("focusout", function (e) {
+      if (isOpen() && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+    });
+
     if (byId("consent-change")) {
       showState();
       byId("consent-change").addEventListener("click", function () {
@@ -76,22 +103,6 @@
       });
     }
     byId("year").textContent = new Date().getFullYear();
-
-    // Cards and rows rise a little when they scroll in. They are never hidden, so PDF exports stay complete
-    if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-      var seen = new IntersectionObserver(function (list) {
-        list.forEach(function (x) {
-          if (!x.isIntersecting) return;
-          seen.unobserve(x.target);
-          x.target.classList.add("rise");
-        });
-      });
-      doc.querySelectorAll(".part h2, .card, .rows li").forEach(function (el) {
-        if (el.getBoundingClientRect().top < innerHeight) return;
-        seen.observe(el);
-        el.addEventListener("animationend", function (e) { if (e.target === el) el.classList.remove("rise"); });
-      });
-    }
 
     // Videos play in a window on this page. YouTube or Vimeo is contacted only after the click
     var player = null;
@@ -107,7 +118,7 @@
         player.addEventListener("click", function (x) { if (x.target === player || x.target.tagName === "BUTTON") player.close(); });
         player.addEventListener("close", function () { player.querySelector(".screen").textContent = ""; });
       }
-      var name = (a.querySelector("h4") || a.querySelector("span")).textContent, out = player.querySelector("a");
+      var name = a.dataset.title, out = player.querySelector("a");
       var frame = doc.createElement("iframe");
       frame.src = a.dataset.play;
       frame.title = name;
@@ -155,5 +166,44 @@
         say.textContent = "That didn’t work. Please use the address above.";
       }).then(function () { send.disabled = false; });
     });
+    // Search in a guide. The list of texts is loaded when the field is used
+    var find = byId("find"), texts = null;
+    if (find) {
+      find.parentNode.hidden = false;
+      var list = byId("toc-list"), found = byId("found");
+      var search = function () {
+        var words = find.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        list.hidden = words.length > 0;
+        found.hidden = !words.length;
+        if (!words.length || !texts) return;
+        var hits = texts.map(function (t) {
+          var title = t.title.toLowerCase(), all = title + " " + t.text.toLowerCase();
+          if (!words.every(function (w) { return all.indexOf(w) > -1; })) return null;
+          return { t: t, score: words.filter(function (w) { return title.indexOf(w) > -1; }).length };
+        }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 12);
+        found.textContent = "";
+        hits.forEach(function (h) {
+          var li = doc.createElement("li"), a = doc.createElement("a"), s = doc.createElement("small");
+          a.href = find.dataset.root + h.t.url;
+          a.textContent = h.t.title;
+          s.textContent = h.t.page;
+          a.appendChild(s);
+          li.appendChild(a);
+          found.appendChild(li);
+        });
+        if (!hits.length) { var none = doc.createElement("li"); none.className = "note"; none.textContent = "Nothing found"; found.appendChild(none); }
+      };
+      find.addEventListener("focus", function () {
+        if (texts) return;
+        fetch(find.dataset.index).then(function (r) { return r.json(); }).then(function (d) { texts = d; search(); }, function () { /* the contents stay usable */ });
+      }, { once: true });
+      find.addEventListener("input", search);
+    }
+    var toc = doc.querySelector("details.toc"), wide = matchMedia("(min-width: 64rem)");
+    if (toc) {
+      var fit = function () { toc.open = wide.matches; };
+      fit();
+      wide.addEventListener("change", fit);
+    }
   });
 })();
