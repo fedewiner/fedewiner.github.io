@@ -275,9 +275,19 @@ li.card { display: block; }
 .split .lead { font-size: 1.0625rem; line-height: var(--leading-text); }
 .subtitle { margin-top: .75rem; font: 600 1.25rem/1.35 var(--font-display); letter-spacing: -.015em; color: var(--text-secondary); text-wrap: balance; }
 @media (min-width: 48rem) { .split { grid-template-columns: 2fr 3fr; gap: 4rem; } .split.wide { grid-template-columns: 1fr 1fr; } }
-.quote blockquote { font-size: 1.0625rem; line-height: 1.5; } .quote blockquote p { color: var(--text); font-size: inherit; }
-.quote figcaption { font-size: .9375rem; color: var(--text-secondary); }
-.quote { display: flex; flex-direction: column; height: 100%; } .quote figcaption { margin-top: auto; padding-top: 1rem; }
+.quotes .card { padding: 2rem; }
+.quote { display: flex; flex-direction: column; height: 100%; }
+.quote blockquote p { margin: 0; color: var(--text); font-size: 1.0625rem; line-height: 1.6; }
+.quotes.two .quote > blockquote p { font: 500 1.25rem/1.5 var(--font-display); letter-spacing: -.012em; }
+.quote figcaption { padding-top: 1.25rem; font-size: .9375rem; color: var(--text-secondary); }
+.original { margin-top: 1.25rem; font-size: .9375rem; }
+.original summary { display: inline-flex; align-items: center; gap: .5rem; padding: .375rem .9375rem; border-radius: var(--radius-pill); background: var(--accent-tint); color: var(--accent); font-weight: 500; cursor: pointer; list-style: none; }
+.original summary::-webkit-details-marker { display: none; }
+.original summary::after { content: ""; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-.1rem) rotate(45deg); transition: transform var(--motion); }
+.original[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.original blockquote { margin-top: .875rem; padding: 1.25rem; border-radius: var(--radius-media); background: var(--bg); }
+.original blockquote p { font-size: 1rem; font-style: italic; color: var(--text-secondary); }
+.drawing { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
 .choice { border: 0; padding: 0; margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; gap: .5rem; }
 .choice legend { margin-bottom: .5rem; font-weight: 500; }
 .choice label { position: relative; }
